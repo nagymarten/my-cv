@@ -44,6 +44,8 @@ export class Header implements OnInit {
   private buildItems() {
     this.items = [
       { label: this.t('NAV.HOME'), icon: 'pi pi-home', routerLink: '/' },
+      { label: this.t('HOME.BUTTONS.SEE_IT'), icon: 'pi pi-code', routerLink: '/it' },
+      { label: this.t('HOME.BUTTONS.SEE_HANDBALL'), icon: 'pi pi-globe', routerLink: '/handball' },
       { label: this.t('NAV.PROJECTS'), icon: 'pi pi-code', routerLink: '/projects' },
     ];
   }

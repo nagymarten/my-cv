@@ -1,0 +1,41 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
+  <div class="card px-6 py-10">
+    <h1
+      class="text-2xl md:text-5xl font-bold tracking-tight pb-2"
+      [style]="{ color: 'var(--p-primary-color)' }"
+    >
+      {{ 'HOME.HANDBALL.TITLE' | translate }}
+    </h1>
+
+    <p-timeline [value]="handballEvents" align="alternate" class="customized-timeline">
+      <ng-template #marker let-handballEvent>
+        <span
+          pAnimateOnScroll
+          enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
+          leaveClass="animate-leave fade-out-0"
+          class="flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-sm"
+          [style]="{ 'background-color': handballEvent.color }"
+        >
+          <i [class]="handballEvent.icon"></i>
+        </span>
+      </ng-template>
+
+      <ng-template #content let-handballEvent>
+        <p-card
+          pAnimateOnScroll
+          [header]="handballEvent.name"
+          [subheader]="handballEvent.date"
+          enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
+          leaveClass="animate-leave fade-out-0"
+        >
+          @if (handballEvent.image) {
+            <img [src]="handballEvent.image" [alt]="handballEvent.name" width="200" class="shadow" />
+          }
+          <p>{{ handballEvent.description }}</p>
+        </p-card>
+      </ng-template>
+    </p-timeline>
+  </div>
+</div>
+
+<p-scrolltop [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
