@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:my_cv": "node dist/my_cv/server/server.mjs"
+    "serve:ssr:my_cv": "node dist/my-cv/server/server.mjs"
   },
   "prettier": {
     "printWidth": 100,

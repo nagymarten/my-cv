@@ -36,6 +36,23 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Running the SSR server
+
+After a build, start the Node server (port `4000`, or `PORT`):
+
+```bash
+NG_ALLOWED_HOSTS=example.com,www.example.com npm run serve:ssr:my_cv
+```
+
+`NG_ALLOWED_HOSTS` must list the site's domain: comma-separated hostnames, without scheme or port
+(`localhost` for a local run). Without it the server sends an empty client-side shell, and a request
+for a host that is not on the list gets `400 Bad Request`.
+
+Behind a reverse proxy that adds `X-Forwarded-For` or other `X-Forwarded-*` headers, the server also
+sends the empty shell until each of those headers is trusted, for example
+`NG_TRUST_PROXY_HEADERS=x-forwarded-for,x-forwarded-host,x-forwarded-proto`. Trust only headers that
+your proxy sets itself.
+
 ## Running unit tests
 
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:

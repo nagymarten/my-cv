@@ -1,3 +1,4 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SocialLinks } from './social-links';
@@ -8,9 +9,9 @@ describe('SocialLinks', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SocialLinks]
-    })
-    .compileComponents();
+      imports: [SocialLinks],
+      providers: [provideZonelessChangeDetection()],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SocialLinks);
     component = fixture.componentInstance;
