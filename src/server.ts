@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { singleSlashUrl } from './app/single-slash-url';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -32,6 +33,16 @@ app.use((_req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
   });
+  next();
+});
+
+// Angular SSR answers 500 (NG05702) to a path that starts with two slashes.
+app.use((req, res, next) => {
+  const url = singleSlashUrl(req.url);
+  if (url) {
+    res.redirect(301, url);
+    return;
+  }
   next();
 });
 
