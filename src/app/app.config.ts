@@ -15,12 +15,14 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MyPreset } from './mypreset';
 import { TranslatedTitleStrategy } from './translated-title-strategy';
+import { scrollTopOnNavigation } from './scroll-top-on-navigation';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
+    scrollTopOnNavigation(),
     { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
