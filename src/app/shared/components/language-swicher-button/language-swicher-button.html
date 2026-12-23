@@ -12,7 +12,7 @@
   (onChange)="onLanguageChange($event, languageSelectRef)"
 >
   <ng-template #selectedItem let-selectedOption>
-    <div class="flex items-center gap-2">
+    <div class="flex min-h-6 items-center gap-2">
       <img
         class="shrink-0"
         [src]="getFlagUrl(selectedOption.code)"
