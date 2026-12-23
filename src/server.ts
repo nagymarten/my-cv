@@ -64,6 +64,19 @@ app.use((req, res, next) => {
     .catch(next);
 });
 
+// Express's own error page shows the stack unless NODE_ENV is production.
+type HttpError = Error & { status?: number; headers?: Record<string, string> };
+app.use(
+  (err: HttpError, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    console.error(err);
+    if (res.headersSent) {
+      next(err);
+      return;
+    }
+    res.set(err.headers ?? {}).sendStatus(err instanceof URIError ? 400 : (err.status ?? 500));
+  },
+);
+
 /**
  * Start the server if this module is the main entry point.
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
