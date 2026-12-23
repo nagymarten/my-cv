@@ -13,6 +13,14 @@
   }
 }
 
+/* PrimeNG hides what has not been scrolled into view yet; paper shows everything. */
+@media print {
+  .p-animateonscroll {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
 html,
 body {
   scroll-behavior: smooth;
