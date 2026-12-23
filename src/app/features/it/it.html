@@ -23,6 +23,7 @@
       <ng-template #content let-itEvent>
         <p-card
           pAnimateOnScroll
+          [threshold]="0.1"
           [header]="itEvent.name"
           [subheader]="itEvent.date"
           enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
