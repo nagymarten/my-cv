@@ -32,4 +32,10 @@ describe('SocialLinks', () => {
     ]);
     expect(fixture.nativeElement.querySelector('a button')).toBeNull();
   });
+
+  it('links LinkedIn to the real profile', () => {
+    const linkedIn = fixture.nativeElement.querySelector('a[aria-label="LinkedIn"]');
+
+    expect(linkedIn.getAttribute('href')).toBe('https://www.linkedin.com/in/nagymarten/');
+  });
 });
