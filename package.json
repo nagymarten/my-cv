@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "playwright:install": "playwright install chromium",
     "serve:ssr:my_cv": "node dist/my-cv/server/server.mjs"
   },
   "prettier": {
@@ -48,6 +49,7 @@
     "@angular/build": "^21.2.34",
     "@angular/cli": "^21.2.34",
     "@angular/compiler-cli": "^21.2.28",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/express": "^5.0.3",
     "@types/jasmine": "~5.1.9",

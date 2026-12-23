@@ -71,6 +71,25 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Screenshots
+
+Before and after pictures of a changed screen come from a shared Claude Code command, not from a
+script in this repo:
+
+```bash
+python -I ~/.claude/skills/issue-ship/scripts/web_shots.py --worktree <worktree> \
+  --base <the PR's base branch> --screens <screens file> --out <folder outside the repo>
+```
+
+The screens file is described in `~/.claude/skills/issue-ship/references/web-shots.md`. The command
+runs headless and needs committed changes. Run `npm ci` in the worktree first, and
+`npm run playwright:install` once per machine for the browser. It starts `ng serve` from
+`.claude/launch.json` on a free port, which replaces both `4200`s there because Angular ignores
+`PORT`. The entry passes `--prebundle=false`: with prebundling, two runs in one worktree share
+Vite's dependency cache, and one of them can photograph an error page.
+
+This repository is public, so its pictures are too: take only public pages, with test data only.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
