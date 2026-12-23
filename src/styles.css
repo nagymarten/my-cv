@@ -6,3 +6,15 @@ html,
 body {
   scroll-behavior: smooth;
 }
+
+/* PrimeNG marks the first item as focused when the phone menu opens; show that to the keyboard only. */
+.p-menubar-root-list:not(:focus-visible)
+  .p-menubar-item.p-focus
+  > .p-menubar-item-content:not(:hover) {
+  background: transparent;
+  color: var(--p-menubar-item-color);
+
+  .p-menubar-item-icon {
+    color: var(--p-menubar-item-icon-color);
+  }
+}
