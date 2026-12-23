@@ -7,6 +7,11 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [ButtonModule, TranslateModule],
   templateUrl: './dark-mode-button.html',
   styleUrl: './dark-mode-button.css',
+  // Browsers print the theme's text colors but not its dark background.
+  host: {
+    '(window:beforeprint)': 'showDark(false)',
+    '(window:afterprint)': 'showDark(isDark())',
+  },
 })
 export class DarkModeButton {
   protected readonly title = signal('my_cv');
@@ -26,6 +31,10 @@ export class DarkModeButton {
     }
 
     document.documentElement.classList.toggle('my-app-dark', this.isDark());
+  }
+
+  protected showDark(dark: boolean): void {
+    document.documentElement.classList.toggle('my-app-dark', dark);
   }
 
   toggleDark() {
