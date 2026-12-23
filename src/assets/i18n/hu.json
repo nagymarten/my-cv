@@ -71,6 +71,9 @@
       }
     }
   },
+  "PROJECTS": {
+    "EMPTY": "Még nincsenek projektek"
+  },
   "NOT_FOUND": {
     "TITLE": "Az oldal nem található",
     "SUBTITLE": "Nem találtuk, amit keresel.",
