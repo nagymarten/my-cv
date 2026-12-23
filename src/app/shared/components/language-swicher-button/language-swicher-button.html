@@ -6,6 +6,8 @@
   [filter]="false"
   [showClear]="false"
   placeholder="Select Language"
+  [autofocus]="false"
+  [ariaLabel]="'A11Y.LANGUAGE' | translate"
   class="w-full md:w-40"
   (onChange)="onLanguageChange($event, languageSelectRef)"
 >
@@ -13,6 +15,7 @@
     <div class="flex items-center gap-2">
       <img
         [src]="getFlagUrl(selectedOption.code)"
+        alt=""
         style="width: 18px; height: 12px; object-fit: cover"
       />
       <div>{{ selectedOption.name }}</div>
@@ -20,7 +23,11 @@
   </ng-template>
   <ng-template let-lang #item>
     <div class="flex items-center gap-2">
-      <img [src]="getFlagUrl(lang.code)" style="width: 18px; height: 12px; object-fit: cover" />
+      <img
+        [src]="getFlagUrl(lang.code)"
+        alt=""
+        style="width: 18px; height: 12px; object-fit: cover"
+      />
       <div>{{ lang.name }}</div>
     </div>
   </ng-template>

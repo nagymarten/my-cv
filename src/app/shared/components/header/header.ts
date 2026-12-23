@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
@@ -16,7 +15,6 @@ import { SocialLinks } from '../social-links/social-links';
   standalone: true,
   imports: [
     Menubar,
-    RouterLink,
     TranslateModule,
     LanguageSwicherButton,
     AvatarModule,

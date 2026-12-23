@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-dark-mode-button',
-  imports: [ButtonModule],
+  imports: [ButtonModule, TranslateModule],
   templateUrl: './dark-mode-button.html',
   styleUrl: './dark-mode-button.css',
 })

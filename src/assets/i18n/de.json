@@ -1,4 +1,8 @@
 {
+  "A11Y": {
+    "LANGUAGE": "Sprache",
+    "DARK_MODE": "Dunkelmodus"
+  },
   "HOME": {
     "INTRO": "Hi, ich bin Martin – Softwareentwickler & Profi-Handballtorwart",
     "DESCRIPTION": "Ich entwickle skalierbare Webanwendungen (Angular/React) und spiele Handball in Europa.",

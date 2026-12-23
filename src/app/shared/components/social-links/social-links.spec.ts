@@ -21,4 +21,15 @@ describe('SocialLinks', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('has three named links, none of them wrapping a button', () => {
+    const links = [...fixture.nativeElement.querySelectorAll('a')] as HTMLAnchorElement[];
+
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+      'GitHub',
+      'LinkedIn',
+      'Email',
+    ]);
+    expect(fixture.nativeElement.querySelector('a button')).toBeNull();
+  });
 });

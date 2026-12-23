@@ -1,1 +1,9 @@
-<p-button [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'" (onClick)="toggleDark()" [rounded]="true" [text]="true"></p-button>
+<!-- PrimeNG gives p-button the autofocus attribute unless buttonProps says false. -->
+<p-button
+  [buttonProps]="{ autofocus: false }"
+  [ariaLabel]="'A11Y.DARK_MODE' | translate"
+  [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"
+  (onClick)="toggleDark()"
+  [rounded]="true"
+  [text]="true"
+></p-button>
