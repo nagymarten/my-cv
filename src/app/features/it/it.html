@@ -35,4 +35,11 @@
   </div>
 </div>
 
-<p-scrolltop [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
+<p-scrolltop
+  [buttonProps]="{
+    severity: 'contrast',
+    raised: true,
+    rounded: true,
+    ariaLabel: ('A11Y.SCROLL_TOP' | translate),
+  }"
+/>

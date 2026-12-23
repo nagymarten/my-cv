@@ -29,7 +29,12 @@
           leaveClass="animate-leave fade-out-0"
         >
           @if (handballEvent.image) {
-            <img [src]="handballEvent.image" [alt]="handballEvent.name" width="200" class="shadow" />
+            <img
+              [src]="handballEvent.image"
+              [alt]="handballEvent.name"
+              width="200"
+              class="shadow"
+            />
           }
           <p>{{ handballEvent.description }}</p>
         </p-card>
@@ -38,4 +43,11 @@
   </div>
 </div>
 
-<p-scrolltop [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
+<p-scrolltop
+  [buttonProps]="{
+    severity: 'contrast',
+    raised: true,
+    rounded: true,
+    ariaLabel: ('A11Y.SCROLL_TOP' | translate),
+  }"
+/>

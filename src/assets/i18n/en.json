@@ -1,7 +1,8 @@
 {
   "A11Y": {
     "LANGUAGE": "Language",
-    "DARK_MODE": "Dark mode"
+    "DARK_MODE": "Dark mode",
+    "SCROLL_TOP": "Scroll to top"
   },
   "HOME": {
     "INTRO": "Hi, I'm Martin — Software Developer & Handball Goalkeeper",
