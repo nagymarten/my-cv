@@ -71,6 +71,9 @@
       }
     }
   },
+  "PROJECTS": {
+    "EMPTY": "Noch keine Projekte"
+  },
   "NOT_FOUND": {
     "TITLE": "Seite nicht gefunden",
     "SUBTITLE": "Wir konnten nicht finden, wonach Sie gesucht haben.",
