@@ -1,8 +1,9 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { Header } from "./shared/components/header/header";
-import { Footer } from "./shared/components/footer/footer";
+import { Header } from './shared/components/header/header';
+import { Footer } from './shared/components/footer/footer';
+import { readSetting, saveSetting } from './shared/saved-setting';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,7 @@ export class App implements OnInit {
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
 
-    const saved = localStorage.getItem('isDarkMode');
+    const saved = readSetting('isDarkMode');
     if (saved !== null) {
       this.isDark.set(saved === 'true');
     } else {
@@ -30,7 +31,7 @@ export class App implements OnInit {
   toggleDark() {
     const newValue = !this.isDark();
     this.isDark.set(newValue);
-    localStorage.setItem('isDarkMode', String(newValue));
+    saveSetting('isDarkMode', String(newValue));
     document.documentElement.classList.toggle('my-app-dark', newValue);
   }
 }
