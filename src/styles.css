@@ -19,6 +19,21 @@
     opacity: 1 !important;
     animation: none !important;
   }
+
+  /* The components' own :host styles would win without !important. */
+  app-header,
+  app-footer,
+  p-scrolltop {
+    display: none !important;
+  }
+
+  .print-name {
+    display: block;
+  }
+
+  .p-timeline-event {
+    break-inside: avoid;
+  }
 }
 
 html,
