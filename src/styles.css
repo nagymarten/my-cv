@@ -26,6 +26,18 @@ body {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  /* Not "none": PrimeNG waits for the end of the animation. */
+  .p-animateonscroll {
+    animation-duration: 1ms !important;
+  }
+}
+
 /* Below 360px the long German and Hungarian words make the CV timeline wider than the screen. */
 @media (max-width: 359px) {
   div:has(> div > .customized-timeline),
