@@ -18,6 +18,32 @@ body {
   scroll-behavior: smooth;
 }
 
+/* Below 360px the long German and Hungarian words make the CV timeline wider than the screen. */
+@media (max-width: 359px) {
+  div:has(> div > .customized-timeline),
+  div:has(> .customized-timeline) {
+    padding-inline: 0.5rem;
+  }
+
+  .p-timeline.customized-timeline {
+    .p-card-body {
+      padding: 0.75rem;
+    }
+
+    .p-timeline-event-opposite {
+      flex: 0;
+      padding-inline: 0;
+    }
+
+    .p-timeline-event-content {
+      min-width: 0;
+      padding-inline: 0.5rem;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+}
+
 /* PrimeNG marks the first item as focused when the phone menu opens; show that to the keyboard only. */
 .p-menubar-root-list:not(:focus-visible)
   .p-menubar-item.p-focus
