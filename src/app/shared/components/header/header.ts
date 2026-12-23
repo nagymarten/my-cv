@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef, viewChild } from '@angular/core';
 import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
@@ -23,10 +23,13 @@ import { SocialLinks } from '../social-links/social-links';
   ],
   templateUrl: './header.html',
   styleUrls: ['./header.css'],
+  // PrimeNG removes its own outside-click listener right after the phone menu opens.
+  host: { '(document:click)': 'closeMenuOnOutsideClick($event.target)' },
 })
 export class Header implements OnInit {
   private translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly menubar = viewChild.required(Menubar);
 
   items: MenuItem[] = [];
 
@@ -35,6 +38,16 @@ export class Header implements OnInit {
     this.translate.onLangChange
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.buildItems());
+  }
+
+  protected closeMenuOnOutsideClick(target: EventTarget | null) {
+    const menubar = this.menubar();
+    const inMenu = (target as Element).closest('.p-menubar-button, .p-menubar-root-list');
+    if (menubar.mobileActive && !inMenu) {
+      // A new event, so that toggle's preventDefault does not cancel the real click.
+      menubar.toggle(new MouseEvent('click'));
+      menubar.cd.markForCheck();
+    }
   }
 
   private buildItems() {
