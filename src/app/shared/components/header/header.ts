@@ -7,7 +7,6 @@ import { LanguageSwicherButton } from '../language-swicher-button/language-swich
 import { DarkModeButton } from './dark-mode-button/dark-mode-button';
 import { AvatarModule } from 'primeng/avatar';
 import { InputTextModule } from 'primeng/inputtext';
-import { CommonModule } from '@angular/common';
 import { SocialLinks } from '../social-links/social-links';
 
 @Component({
@@ -20,7 +19,6 @@ import { SocialLinks } from '../social-links/social-links';
     AvatarModule,
     DarkModeButton,
     InputTextModule,
-    CommonModule,
     SocialLinks,
   ],
   templateUrl: './header.html',

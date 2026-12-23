@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TimelineModule } from 'primeng/timeline';
 import { CardModule } from 'primeng/card';
@@ -27,7 +26,7 @@ interface CvEventResolved {
 @Component({
   selector: 'app-handball',
   standalone: true,
-  imports: [CommonModule, TranslateModule, TimelineModule, CardModule, ScrollTop, AnimateOnScrollModule],
+  imports: [TranslateModule, TimelineModule, CardModule, ScrollTop, AnimateOnScrollModule],
   templateUrl: './handball.html',
   styleUrl: './handball.css',
 })

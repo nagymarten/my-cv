@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, inject } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PLATFORM_ID } from '@angular/core';
 import { SelectModule } from 'primeng/select'; // PrimeNG 20+
@@ -9,7 +9,7 @@ type Lang = { name: string; code: 'en' | 'hu' | (string & {}) };
 
 @Component({
   selector: 'app-language-swicher-button',
-  imports: [CommonModule, FormsModule, SelectModule, TranslateModule],
+  imports: [FormsModule, SelectModule, TranslateModule],
   templateUrl: './language-swicher-button.html',
   styleUrl: './language-swicher-button.css',
 })
@@ -36,7 +36,7 @@ export class LanguageSwicherButton implements OnInit {
   private initLanguage(): void {
     const saved = this.browser ? localStorage.getItem('language') : 'en';
     const fallback = 'hu';
-    const browserPref = this.browser ? navigator.language?.slice(0, 2) ?? fallback : fallback;
+    const browserPref = this.browser ? (navigator.language?.slice(0, 2) ?? fallback) : fallback;
 
     const initial = (saved || browserPref || fallback).toLowerCase();
 

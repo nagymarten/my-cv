@@ -3,12 +3,11 @@ import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TranslateModule } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-not-found',
   standalone: true,
-  imports: [CommonModule, ButtonModule, CardModule, RouterModule, TranslateModule],
+  imports: [ButtonModule, CardModule, RouterModule, TranslateModule],
   templateUrl: './not-found.html',
   styleUrl: './not-found.css',
 })
