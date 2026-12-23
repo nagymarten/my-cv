@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { afterNextRender, Component, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
@@ -7,13 +7,16 @@ import { ButtonModule } from 'primeng/button';
   templateUrl: './dark-mode-button.html',
   styleUrl: './dark-mode-button.css',
 })
-export class DarkModeButton implements OnInit {
+export class DarkModeButton {
   protected readonly title = signal('my_cv');
   isDark = signal(false);
 
-  ngOnInit(): void {
-    if (typeof window === 'undefined') return;
+  constructor() {
+    // Read the theme only after hydration, or the server's icon class stays on the element.
+    afterNextRender(() => this.restoreTheme());
+  }
 
+  private restoreTheme(): void {
     const saved = localStorage.getItem('isDarkMode');
     if (saved !== null) {
       this.isDark.set(saved === 'true');
