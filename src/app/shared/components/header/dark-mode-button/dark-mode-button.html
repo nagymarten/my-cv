@@ -2,6 +2,7 @@
 <p-button
   [buttonProps]="{ autofocus: false }"
   [ariaLabel]="'A11Y.DARK_MODE' | translate"
+  [pt]="{ root: { 'aria-pressed': isDark() } }"
   [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"
   (onClick)="toggleDark()"
   [rounded]="true"
