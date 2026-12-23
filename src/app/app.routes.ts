@@ -14,17 +14,21 @@ export const routes: Routes = [
   {
     path: 'it',
     component: It,
+    title: 'HOME.IT.TITLE',
   },
   {
     path: 'handball',
     component: Handball,
+    title: 'HOME.HANDBALL.TITLE',
   },
   {
     path: 'projects',
     component: Projects,
+    title: 'NAV.PROJECTS',
   },
   {
     path: '**',
     component: NotFound,
+    title: 'NOT_FOUND.TITLE',
   },
 ];

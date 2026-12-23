@@ -1,4 +1,8 @@
 {
+  "A11Y": {
+    "LANGUAGE": "Nyelv",
+    "DARK_MODE": "Sötét mód"
+  },
   "HOME": {
     "INTRO": "Szia, Martin vagyok – szoftverfejlesztő és kézilabda kapus",
     "DESCRIPTION": "Skálázható webalkalmazásokat fejlesztek (Angular/React), és profi szinten kézilabdázom Európában.",

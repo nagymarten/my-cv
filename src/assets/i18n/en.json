@@ -1,4 +1,8 @@
 {
+  "A11Y": {
+    "LANGUAGE": "Language",
+    "DARK_MODE": "Dark mode"
+  },
   "HOME": {
     "INTRO": "Hi, I'm Martin — Software Developer & Handball Goalkeeper",
     "DESCRIPTION": "I build scalable web applications (Angular/React) and compete at a professional level in European handball.",
