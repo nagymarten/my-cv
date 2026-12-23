@@ -1,4 +1,12 @@
-import { Component, OnInit, inject, DestroyRef, viewChild } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  DestroyRef,
+  viewChild,
+  ElementRef,
+  Renderer2,
+} from '@angular/core';
 import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
@@ -33,6 +41,16 @@ export class Header implements OnInit {
 
   items: MenuItem[] = [];
 
+  constructor() {
+    // Capture: these keys are handled before PrimeNG's own handlers on the list.
+    inject(Renderer2).listen(
+      inject(ElementRef).nativeElement,
+      'keydown',
+      (event: KeyboardEvent) => this.onPhoneMenuKey(event),
+      { capture: true },
+    );
+  }
+
   ngOnInit(): void {
     this.buildItems();
     this.translate.onLangChange
@@ -44,10 +62,40 @@ export class Header implements OnInit {
     const menubar = this.menubar();
     const inMenu = (target as Element).closest('.p-menubar-button, .p-menubar-root-list');
     if (menubar.mobileActive && !inMenu) {
-      // A new event, so that toggle's preventDefault does not cancel the real click.
-      menubar.toggle(new MouseEvent('click'));
+      this.closeMenu();
+    }
+  }
+
+  // PrimeNG keeps the phone menu open on Escape and Tab, and ignores Up and Down in it.
+  private onPhoneMenuKey(event: KeyboardEvent) {
+    const menubar = this.menubar();
+    if (!menubar.mobileActive) {
+      return;
+    }
+    const inList = !!(event.target as Element).closest('.p-menubar-root-list');
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      this.closeMenu();
+      menubar.menubutton?.nativeElement.focus();
+    } else if (inList && event.key === 'Tab') {
+      // Closed before PrimeNG sees the key, so it does not pull focus back to the button.
+      this.closeMenu();
+    } else if (inList && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.stopPropagation();
+      if (event.key === 'ArrowDown') {
+        menubar.onArrowRightKey(event);
+      } else {
+        menubar.onArrowLeftKey(event);
+      }
       menubar.cd.markForCheck();
     }
+  }
+
+  private closeMenu() {
+    const menubar = this.menubar();
+    // A new event, so that toggle's preventDefault does not cancel the real one.
+    menubar.toggle(new MouseEvent('click'));
+    menubar.cd.markForCheck();
   }
 
   private buildItems() {
