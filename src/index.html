@@ -8,7 +8,10 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <!-- Before the first paint; same key and fallback as the app. -->
     <script>
-      const saved = localStorage.getItem('isDarkMode');
+      let saved = null;
+      try {
+        saved = localStorage.getItem('isDarkMode');
+      } catch {} // The browser blocks site data.
       const dark =
         saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true';
       document.documentElement.classList.toggle('my-app-dark', dark);

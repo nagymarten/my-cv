@@ -1,6 +1,7 @@
 import { afterNextRender, Component, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TranslateModule } from '@ngx-translate/core';
+import { readSetting, saveSetting } from '../../../saved-setting';
 
 @Component({
   selector: 'app-dark-mode-button',
@@ -18,7 +19,7 @@ export class DarkModeButton {
   }
 
   private restoreTheme(): void {
-    const saved = localStorage.getItem('isDarkMode');
+    const saved = readSetting('isDarkMode');
     if (saved !== null) {
       this.isDark.set(saved === 'true');
     } else {
@@ -31,7 +32,7 @@ export class DarkModeButton {
   toggleDark() {
     const newValue = !this.isDark();
     this.isDark.set(newValue);
-    localStorage.setItem('isDarkMode', String(newValue));
+    saveSetting('isDarkMode', String(newValue));
     document.documentElement.classList.toggle('my-app-dark', newValue);
   }
 }

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { PLATFORM_ID } from '@angular/core';
 import { SelectModule } from 'primeng/select'; // PrimeNG 20+
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { readSetting, saveSetting } from '../../saved-setting';
 
 type Lang = { name: string; code: 'en' | 'hu' | (string & {}) };
 
@@ -34,7 +35,7 @@ export class LanguageSwicherButton implements OnInit {
   }
 
   private initLanguage(): void {
-    const saved = this.browser ? localStorage.getItem('language') : 'en';
+    const saved = this.browser ? readSetting('language') : 'en';
     const fallback = 'hu';
     const browserPref = this.browser ? (navigator.language?.slice(0, 2) ?? fallback) : fallback;
 
@@ -49,7 +50,7 @@ export class LanguageSwicherButton implements OnInit {
     this.setHtmlLang(match.code);
 
     if (this.browser) {
-      localStorage.setItem('language', match.code);
+      saveSetting('language', match.code);
     }
   }
 
@@ -60,7 +61,7 @@ export class LanguageSwicherButton implements OnInit {
     this.setHtmlLang(langCode);
 
     if (this.browser) {
-      localStorage.setItem('language', langCode);
+      saveSetting('language', langCode);
     }
 
     const el = selectRef?.el?.nativeElement as HTMLElement | undefined;
