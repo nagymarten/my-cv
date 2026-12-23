@@ -10,9 +10,7 @@
     <p-timeline [value]="handballEvents" align="alternate" class="customized-timeline">
       <ng-template #marker let-handballEvent>
         <span
-          pAnimateOnScroll
-          enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
-          leaveClass="animate-leave fade-out-0"
+          appRevealOnScroll
           class="flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-sm"
           [style]="{ 'background-color': handballEvent.color }"
         >
@@ -22,12 +20,10 @@
 
       <ng-template #content let-handballEvent>
         <p-card
-          pAnimateOnScroll
+          appRevealOnScroll
           [threshold]="0.1"
           [header]="handballEvent.name"
           [subheader]="handballEvent.date"
-          enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
-          leaveClass="animate-leave fade-out-0"
         >
           @if (handballEvent.image) {
             <img

@@ -3,7 +3,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TimelineModule } from 'primeng/timeline';
 import { CardModule } from 'primeng/card';
 import { ScrollTop } from 'primeng/scrolltop';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
+import { RevealOnScroll } from '../reveal-on-scroll';
 
 interface CvEventKeys {
   nameKey?: string;
@@ -24,7 +24,7 @@ interface CvEventResolved {
 @Component({
   selector: 'app-it',
   standalone: true,
-  imports: [TranslateModule, TimelineModule, CardModule, ScrollTop, AnimateOnScrollModule],
+  imports: [TranslateModule, TimelineModule, CardModule, ScrollTop, RevealOnScroll],
   templateUrl: './it.html',
   styleUrl: './it.css',
 })

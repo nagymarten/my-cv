@@ -13,9 +13,9 @@
   }
 }
 
-/* PrimeNG hides what has not been scrolled into view yet; paper shows everything. */
+/* Events not scrolled to yet are hidden; paper shows everything. */
 @media print {
-  .p-animateonscroll {
+  .reveal-on-scroll {
     opacity: 1 !important;
     animation: none !important;
   }
@@ -32,8 +32,8 @@ body {
     scroll-behavior: auto;
   }
 
-  /* Not "none": PrimeNG waits for the end of the animation. */
-  .p-animateonscroll {
+  /* Not "none": the animation classes go away when the animation ends. */
+  .reveal-on-scroll {
     animation-duration: 1ms !important;
   }
 }
