@@ -40,18 +40,37 @@ describe('scroll position after a navigation', () => {
     expect(scrollTo.calls.allArgs() as unknown).toEqual([[{ top: 0, behavior: 'instant' }]]);
   });
 
-  it('stays after Back', async () => {
+  it('returns to the left position on Back and Forward', async () => {
+    const scrollY = spyOnProperty(window, 'scrollY').and.returnValue(700);
     const harness = await RouterTestingHarness.create('/');
     await harness.navigateByUrl('/it');
     const router = TestBed.inject(Router);
     router.setUpLocationChangeListener();
+    const location = TestBed.inject(Location);
+    const travel = async (go: () => void) => {
+      const end = firstValueFrom(router.events.pipe(filter((e) => e instanceof NavigationEnd)));
+      go();
+      await end;
+      await harness.fixture.whenStable();
+    };
+
+    scrollY.and.returnValue(300);
+    window.dispatchEvent(new Event('scroll'));
+    // As a browser does: it moves the old page on popstate, before the app has replaced it.
+    const clamp = () => {
+      scrollY.and.returnValue(0);
+      window.dispatchEvent(new Event('scroll'));
+    };
+    window.addEventListener('popstate', clamp, { once: true });
+
     scrollTo.calls.reset();
-
-    const back = firstValueFrom(router.events.pipe(filter((e) => e instanceof NavigationEnd)));
-    TestBed.inject(Location).back();
-    await back;
-
+    await travel(() => location.back());
     expect(router.url).toBe('/');
-    expect(scrollTo).not.toHaveBeenCalled();
+    expect(scrollTo.calls.allArgs() as unknown).toEqual([[{ top: 700, behavior: 'instant' }]]);
+
+    scrollTo.calls.reset();
+    await travel(() => location.forward());
+    expect(router.url).toBe('/it');
+    expect(scrollTo.calls.allArgs() as unknown).toEqual([[{ top: 300, behavior: 'instant' }]]);
   });
 });
