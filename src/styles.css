@@ -63,8 +63,38 @@ body {
 
   app-home .max-w-3xl {
     width: 100%;
+  }
+
+  app-home .max-w-3xl,
+  app-it h1,
+  app-handball h1,
+  app-not-found .p-card {
     overflow-wrap: break-word;
     hyphens: auto;
+  }
+
+  /* The cards' paddings grow with the text and leave too narrow a column. */
+  app-not-found .p-card,
+  app-not-found .p-card-body,
+  app-not-found .p-card-content > div {
+    padding-inline: 0.5rem;
+  }
+
+  app-not-found .p-button {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Narrower still, the header's own paddings push the three links off the screen. */
+@media (max-width: 11.9375em) {
+  app-header header {
+    padding-inline: 0.25rem;
+  }
+
+  .p-menubar.p-menubar-mobile {
+    padding-inline: 0.25rem;
+    gap: 0.25rem;
   }
 }
 
