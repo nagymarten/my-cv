@@ -4,6 +4,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { CardModule } from 'primeng/card';
 import { ScrollTop } from 'primeng/scrolltop';
 import { RevealOnScroll } from '../reveal-on-scroll';
+import { focusPageTop } from '../../focus-page-top';
 
 interface CvEventKeys {
   nameKey?: string;
@@ -31,6 +32,7 @@ interface CvEventResolved {
   styleUrl: './handball.css',
 })
 export class Handball {
+  protected readonly focusPageTop = focusPageTop;
   private translate = inject(TranslateService);
 
   private readonly handballEventsKeys: CvEventKeys[] = [

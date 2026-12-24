@@ -7,6 +7,8 @@ import {
 } from '@angular/core';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 
+import { focusPageTop } from './focus-page-top';
+
 /** Starts a page opened by a link or by code at its top; Back and Forward return to where it was left. */
 export function scrollTopOnNavigation() {
   // Not withInMemoryScrolling: it takes restoration on reload from the browser and scrolls smoothly.
@@ -46,6 +48,13 @@ export function scrollTopOnNavigation() {
         leaving = false;
         if (toTop) {
           window.scrollTo({ top: 0, behavior: 'instant' });
+          // A control that left with the old page would send the next Tab to the footer.
+          afterNextRender(
+            () => {
+              if (document.activeElement === document.body) focusPageTop();
+            },
+            { injector },
+          );
         } else if (returnTo !== undefined) {
           const top = returnTo;
           afterNextRender(() => window.scrollTo({ top, behavior: 'instant' }), { injector });

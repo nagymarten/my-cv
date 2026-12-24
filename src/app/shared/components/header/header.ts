@@ -33,7 +33,7 @@ import { SocialLinks } from '../social-links/social-links';
   templateUrl: './header.html',
   styleUrls: ['./header.css'],
   // PrimeNG removes its own outside-click listener right after the phone menu opens.
-  host: { '(document:click)': 'closeMenuOnOutsideClick($event.target)' },
+  host: { tabindex: '-1', '(document:click)': 'closeMenuOnOutsideClick($event.target)' },
 })
 export class Header implements OnInit {
   private translate = inject(TranslateService);
