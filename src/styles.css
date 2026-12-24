@@ -53,8 +53,24 @@ body {
   }
 }
 
-/* Below 360px the long German and Hungarian words make the CV timeline wider than the screen. */
-@media (max-width: 359px) {
+/* A large browser text size makes the header controls and long words wider than a phone.
+   Under 20em only, so nothing changes at the default size from 320px up. */
+@media (max-width: 19.9375em) {
+  .p-menubar-mobile .p-menubar-end > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  app-home .max-w-3xl {
+    width: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* Below 360px the long German and Hungarian words make the CV timeline wider than the screen.
+   In em, so a larger browser text size raises the limit with it. */
+@media (max-width: 22.4375em) {
   div:has(> div > .customized-timeline),
   div:has(> .customized-timeline) {
     padding-inline: 0.5rem;
