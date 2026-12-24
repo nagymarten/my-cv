@@ -13,14 +13,20 @@ const scrollTo = async (top: number) => {
 
 describe('CV event and the window edge', () => {
   let spacer: HTMLElement;
+  let motion: HTMLStyleElement;
 
   beforeEach(() => {
+    // Keeps the site's animation length on a computer that asks for reduced motion.
+    motion = document.createElement('style');
+    motion.textContent = '.reveal-on-scroll { animation-duration: 1000ms !important; }';
+    document.body.append(motion);
     spacer = document.createElement('div');
     spacer.style.height = '20000px';
     document.body.append(spacer);
   });
 
   afterEach(() => {
+    motion.remove();
     spacer.remove();
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
