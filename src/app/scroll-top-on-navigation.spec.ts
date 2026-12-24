@@ -7,7 +7,7 @@ import { filter, firstValueFrom } from 'rxjs';
 
 import { scrollTopOnNavigation } from './scroll-top-on-navigation';
 
-@Component({ template: '' })
+@Component({ template: '<button>go</button>' })
 class Page {}
 
 describe('scroll position after a navigation', () => {
@@ -38,6 +38,38 @@ describe('scroll position after a navigation', () => {
     await harness.navigateByUrl('/it');
 
     expect(scrollTo.calls.allArgs() as unknown).toEqual([[{ top: 0, behavior: 'instant' }]]);
+  });
+
+  describe('keyboard focus', () => {
+    let header: HTMLElement;
+
+    beforeEach(() => {
+      header = document.body.appendChild(document.createElement('app-header'));
+      header.tabIndex = -1;
+    });
+
+    afterEach(() => header.remove());
+
+    it('goes to the header when the focused control left with the old page', async () => {
+      const harness = await RouterTestingHarness.create('/');
+      harness.routeNativeElement!.querySelector('button')!.focus();
+
+      await harness.navigateByUrl('/it');
+      await harness.fixture.whenStable();
+
+      expect(document.activeElement).toBe(header);
+    });
+
+    it('stays on a control that outlives the navigation', async () => {
+      const harness = await RouterTestingHarness.create('/');
+      const menu = header.appendChild(document.createElement('button'));
+      menu.focus();
+
+      await harness.navigateByUrl('/it');
+      await harness.fixture.whenStable();
+
+      expect(document.activeElement).toBe(menu);
+    });
   });
 
   it('returns to the left position on Back and Forward', async () => {

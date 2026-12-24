@@ -44,6 +44,7 @@
 <!-- "auto" follows the stylesheet, which respects reduced motion. -->
 <p-scrolltop
   behavior="auto"
+  (click)="focusPageTop()"
   [buttonProps]="{
     severity: 'contrast',
     raised: true,
