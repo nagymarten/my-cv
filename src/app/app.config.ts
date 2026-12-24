@@ -38,7 +38,8 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({
       loader: provideTranslateHttpLoader({
         prefix: '/assets/i18n/',
-        suffix: '.json',
+        // Browsers kept the unversioned files for a year.
+        suffix: '.json?v=2',
       }),
       fallbackLang: 'en',
       lang: 'en',
