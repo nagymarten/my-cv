@@ -87,5 +87,11 @@
     "PROJECTS": "Projekte",
     "CAREER": "Karriere",
     "CONTACT": "Kontakt"
+  },
+  "SOCIAL": {
+    "EMAIL": "E-Mail"
+  },
+  "FOOTER": {
+    "RIGHTS": "Alle Rechte vorbehalten."
   }
 }
