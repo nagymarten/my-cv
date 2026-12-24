@@ -48,7 +48,7 @@
         "VALUR": {
           "NAME": "Valur Reykjavik (Izland)",
           "DATE": "2020. július – 2021. június",
-          "DESC": "Izlandi élvonal; Izlandi bajnok."
+          "DESC": "Izlandi élvonal; izlandi bajnok."
         },
         "GUMMERSBACH": {
           "NAME": "VfL Gummersbach (Németország)",
@@ -87,5 +87,11 @@
     "PROJECTS": "Projektek",
     "CAREER": "Pályafutás",
     "CONTACT": "Kapcsolat"
+  },
+  "SOCIAL": {
+    "EMAIL": "E-mail"
+  },
+  "FOOTER": {
+    "RIGHTS": "Minden jog fenntartva."
   }
 }
