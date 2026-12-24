@@ -24,7 +24,9 @@
   </ng-template>
   <ng-template let-lang #item>
     <div class="flex items-center gap-2">
+      <!-- A max-width in percent would leave the flag out of the list's width. -->
       <img
+        class="max-w-none"
         [src]="getFlagUrl(lang.code)"
         alt=""
         style="width: 18px; height: 12px; object-fit: cover"
