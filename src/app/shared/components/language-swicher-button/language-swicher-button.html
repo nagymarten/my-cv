@@ -8,6 +8,7 @@
   placeholder="Select Language"
   [autofocus]="false"
   [ariaLabel]="'A11Y.LANGUAGE' | translate"
+  [pt]="{ dropdown: { 'aria-hidden': 'true' } }"
   class="w-full md:w-40"
   (onChange)="onLanguageChange($event, languageSelectRef)"
 >

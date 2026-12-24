@@ -1,6 +1,8 @@
 {
   "A11Y": {
     "LANGUAGE": "Sprache",
+    "LANGUAGE_LIST": "Sprachen",
+    "NAVIGATION": "Navigation",
     "DARK_MODE": "Dunkelmodus",
     "SCROLL_TOP": "Nach oben"
   },

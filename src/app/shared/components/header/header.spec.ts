@@ -1,8 +1,9 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
+import hu from '../../../../assets/i18n/hu.json';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -35,6 +36,22 @@ describe('Header', () => {
 
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(fixture.nativeElement.querySelector('.p-menubar-mobile-active')).toBeNull();
+  });
+
+  it('names the menu and the language list in the chosen language', async () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('hu', hu);
+    translate.use('hu');
+    await fixture.whenStable();
+    const select: HTMLElement = fixture.nativeElement.querySelector('p-select');
+
+    select.click();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
+    const menuButton = fixture.nativeElement.querySelector('.p-menubar-button');
+    expect(menuButton.getAttribute('aria-label')).toBe('Navigáció');
+    expect(select.querySelector('[role="listbox"]')!.getAttribute('aria-label')).toBe('Nyelvek');
+    expect(select.querySelector('.p-select-dropdown')!.getAttribute('aria-hidden')).toBe('true');
   });
 
   describe('with the phone menu open', () => {

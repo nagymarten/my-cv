@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
+import { PrimeNG } from 'primeng/config';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LanguageSwicherButton } from '../language-swicher-button/language-swicher-button';
@@ -36,6 +37,7 @@ import { SocialLinks } from '../social-links/social-links';
 })
 export class Header implements OnInit {
   private translate = inject(TranslateService);
+  private readonly primeng = inject(PrimeNG);
   private readonly destroyRef = inject(DestroyRef);
   private readonly menubar = viewChild.required(Menubar);
 
@@ -98,7 +100,19 @@ export class Header implements OnInit {
     menubar.cd.markForCheck();
   }
 
+  // PrimeNG's own screen reader names; "aria" is replaced as a whole.
+  private translatePrimeNgNames() {
+    this.primeng.setTranslation({
+      aria: {
+        ...this.primeng.translation.aria,
+        navigation: this.t('A11Y.NAVIGATION'),
+        listLabel: this.t('A11Y.LANGUAGE_LIST'),
+      },
+    });
+  }
+
   private buildItems() {
+    this.translatePrimeNgNames();
     this.items = [
       { label: this.t('NAV.HOME'), icon: 'pi pi-home', routerLink: '/' },
       { label: this.t('HOME.BUTTONS.SEE_IT'), icon: 'pi pi-code', routerLink: '/it' },
