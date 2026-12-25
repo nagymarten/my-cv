@@ -26,10 +26,8 @@ export class LanguageSwicherButton implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly browser = isPlatformBrowser(this.platformId);
+  private wanted?: string;
 
-  constructor() {
-    this.initLanguage();
-  }
   ngOnInit(): void {
     this.initLanguage();
   }
@@ -45,9 +43,7 @@ export class LanguageSwicherButton implements OnInit {
 
     this.selectedLanguage = match;
 
-    this.translate.setDefaultLang(match.code);
-    this.translate.use(match.code);
-    this.setHtmlLang(match.code);
+    this.show(match.code);
 
     if (this.browser) {
       saveSetting('language', match.code);
@@ -57,8 +53,7 @@ export class LanguageSwicherButton implements OnInit {
   onLanguageChange(event: { value: Lang }, selectRef?: any) {
     const langCode = event.value.code;
 
-    this.translate.use(langCode);
-    this.setHtmlLang(langCode);
+    this.show(langCode);
 
     if (this.browser) {
       saveSetting('language', langCode);
@@ -84,6 +79,30 @@ export class LanguageSwicherButton implements OnInit {
       default:
         return 'https://flagcdn.com/unknown.svg';
     }
+  }
+
+  // Not use() for a file that is not here yet: every text is blank until it arrives, or for good.
+  private show(code: string) {
+    this.wanted = code;
+    const loaded =
+      code === this.translate.getFallbackLang() || this.translate.getLangs().includes(code);
+    if (loaded) {
+      this.switchTo(code);
+      return;
+    }
+    this.translate.currentLoader.getTranslation(code).subscribe({
+      next: (texts) => {
+        this.translate.setTranslation(code, texts);
+        if (this.wanted === code) this.switchTo(code);
+      },
+      // The text on screen stays.
+      error: (error) => console.warn(error),
+    });
+  }
+
+  private switchTo(code: string) {
+    this.translate.use(code);
+    this.setHtmlLang(code);
   }
 
   private setHtmlLang(code: string) {
